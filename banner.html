@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>افزونه قیمت‌یار - بنر تبلیغاتی</title>
+    <style>
+        @font-face {
+            font-family: 'BNazanin';
+            src: url('assets/fonts/BNazanin.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'BNazanin', 'Tahoma', sans-serif;
+            overflow: hidden;
+            background: #0a0e27;
+        }
+        
+        .banner-container {
+            width: 1200px;
+            height: 600px;
+            position: relative;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 25%, #2d1b4e 50%, #1a1f3a 75%, #0a0e27 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Animated background grid */
+        .grid-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(79, 172, 254, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79, 172, 254, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(79, 172, 254, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-600px) translateX(200px); opacity: 0; }
+        }
+        
+        /* Left side - Visual elements */
+        .visual-section {
+            flex: 1;
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .price-display {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .price-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 40px;
+            margin: 15px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideIn 1s ease-out;
+            transition: transform 0.3s;
+        }
+        
+        .price-card:hover {
+            transform: translateX(-10px);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .price-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .price-value {
+            color: #4FACFE;
+            font-size: 42px;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px rgba(79, 172, 254, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        .price-change {
+            color: #4ade80;
+            font-size: 16px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        
+        .crypto-icon {
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .btc-icon {
+            top: -30px;
+            right: -30px;
+            color: #f7931a;
+        }
+        
+        .eth-icon {
+            bottom: -30px;
+            right: -30px;
+            color: #627eea;
+        }
+        
+        .gold-icon {
+            top: 50%;
+            left: -50px;
+            transform: translateY(-50%);
+            color: #ffd700;
+            font-size: 100px;
+        }
+        
+        /* Right side - Content */
+        .content-section {
+            flex: 1;
+            position: relative;
+            z-index: 10;
+            padding-right: 40px;
+        }
+        
+        .main-title {
+            font-size: 56px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(79, 172, 254, 0.5);
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            color: #4FACFE;
+            margin-bottom: 40px;
+            font-weight: 600;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .feature-item {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 18px;
+            padding-right: 30px;
+            position: relative;
+            animation: fadeInRight 0.8s ease-out both;
+            font-weight: 500;
+        }
+        
+        .feature-item:nth-child(1) { animation-delay: 0.6s; }
+        .feature-item:nth-child(2) { animation-delay: 0.7s; }
+        .feature-item:nth-child(3) { animation-delay: 0.8s; }
+        .feature-item:nth-child(4) { animation-delay: 0.9s; }
+        .feature-item:nth-child(5) { animation-delay: 1s; }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .feature-item::before {
+            content: '✦';
+            position: absolute;
+            right: 0;
+            color: #4FACFE;
+            font-size: 20px;
+            text-shadow: 0 0 10px rgba(79, 172, 254, 0.8);
+        }
+        
+        .highlight {
+            color: #4ade80;
+            font-weight: 700;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4FACFE 0%, #00f2fe 100%);
+            color: #0a0e27;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Glowing accent lines */
+        .accent-line {
+            position: absolute;
+            width: 3px;
+            height: 200px;
+            background: linear-gradient(180deg, transparent, #4FACFE, transparent);
+            opacity: 0.6;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .accent-line-1 {
+            top: 50px;
+            right: 200px;
+            transform: rotate(45deg);
+        }
+        
+        .accent-line-2 {
+            bottom: 50px;
+            right: 300px;
+            transform: rotate(-45deg);
+        }
+        
+        @keyframes glow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Chart visualization */
+        .chart-visual {
+            position: absolute;
+            bottom: 80px;
+            left: 100px;
+            width: 200px;
+            height: 100px;
+            opacity: 0.2;
+        }
+        
+        .chart-line {
+            stroke: #4FACFE;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 3s ease-out forwards;
+        }
+        
+        @keyframes drawLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <!-- Background elements -->
+        <div class="grid-background"></div>
+        
+        <!-- Floating particles -->
+        <div class="particle" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 30%; top: 60%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 50%; top: 40%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 70%; top: 80%; animation-delay: 6s;"></div>
+        <div class="particle" style="left: 90%; top: 30%; animation-delay: 8s;"></div>
+        
+        <!-- Accent lines -->
+        <div class="accent-line accent-line-1"></div>
+        <div class="accent-line accent-line-2"></div>
+        
+        <!-- Left Visual Section -->
+        <div class="visual-section">
+            <!-- Crypto Icons -->
+            <div class="crypto-icon btc-icon">₿</div>
+            <div class="crypto-icon eth-icon">Ξ</div>
+            <div class="gold-icon">●</div>
+            
+            <!-- Price Cards -->
+            <div class="price-display">
+                <div class="price-card" style="animation-delay: 0.5s;">
+                    <div class="price-label">طلای ۱۸ عیار</div>
+                    <div class="price-value">۲,۸۵۰,۰۰۰</div>
+                    <div class="price-change">↑ +۱.۲%</div>
+                </div>
+                <div class="price-card" style="animation-delay: 0.7s;">
+                    <div class="price-label">بیت‌کوین</div>
+                    <div class="price-value">$۶۵,۴۲۰</div>
+                    <div class="price-change">↑ +۲.۸%</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Content Section -->
+        <div class="content-section">
+            <h1 class="main-title">افزونه قیمت‌یار</h1>
+            <div class="subtitle">نمایش قیمت‌های زنده بازار</div>
+            
+            <ul class="features-list">
+                <li class="feature-item">
+                    نمایش <span class="highlight">۷۰+ آیتم</span> قیمت‌های زنده
+                </li>
+                <li class="feature-item">
+                    <span class="highlight">۴ استایل</span> طراحی حرفه‌ای و مدرن
+                </li>
+                <li class="feature-item">
+                    به‌روزرسانی <span class="highlight">خودکار</span> و لحظه‌ای
+                </li>
+                <li class="feature-item">
+                    طراحی <span class="highlight">ریسپانسیو</span> و فارسی
+                </li>
+                <li class="feature-item">
+                    عملکرد <span class="highlight">سریع</span> و بهینه
+                </li>
+            </ul>
+            
+            <div class="badge">🚀 نصب آسان • استفاده ساده</div>
+        </div>
+        
+        <!-- Chart SVG -->
+        <svg class="chart-visual" viewBox="0 0 200 100">
+            <polyline class="chart-line" points="10,80 40,60 70,50 100,40 130,30 160,25 190,20" />
+        </svg>
+    </div>
+</body>
+</html>
+

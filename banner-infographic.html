@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>افزونه قیمت‌یار - بنر اینفوگرافیک</title>
+    <style>
+        @font-face {
+            font-family: 'BNazanin';
+            src: url('assets/fonts/BNazanin.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'BNazanin', 'Tahoma', sans-serif;
+            background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 25%, #2d1b4e 50%, #1a1f3a 75%, #0a0e27 100%);
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .infographic-container {
+            width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            background: transparent;
+        }
+        
+        /* Animated background grid */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(79, 172, 254, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79, 172, 254, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 30s linear infinite;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(79, 172, 254, 0.4);
+            border-radius: 50%;
+            animation: float 20s infinite;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(200px); opacity: 0; }
+        }
+        
+        /* Header Section */
+        .header-section {
+            position: relative;
+            z-index: 10;
+            padding: 80px 60px 60px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 2px solid rgba(79, 172, 254, 0.3);
+        }
+        
+        .header-icon {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .coin-left {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.3), rgba(0, 242, 254, 0.3));
+            border: 3px solid rgba(79, 172, 254, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #4FACFE;
+            box-shadow: 0 0 40px rgba(79, 172, 254, 0.5);
+            position: absolute;
+            right: 0;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .coin-right {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.3), rgba(186, 85, 211, 0.3));
+            border: 3px solid rgba(138, 43, 226, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #8A2BE2;
+            box-shadow: 0 0 40px rgba(138, 43, 226, 0.5);
+            position: absolute;
+            left: 0;
+            animation: pulse 3s ease-in-out infinite 0.5s;
+        }
+        
+        .arrow-between {
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #4FACFE, #4ade80);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.8);
+            z-index: 5;
+        }
+        
+        .arrow-between::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: -8px;
+            width: 0;
+            height: 0;
+            border-left: 20px solid #4ade80;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        .main-title {
+            font-size: 64px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(79, 172, 254, 0.6);
+        }
+        
+        .subtitle {
+            font-size: 28px;
+            color: #4FACFE;
+            font-weight: bold;
+        }
+        
+        /* Feature Section */
+        .feature-section {
+            position: relative;
+            z-index: 10;
+            padding: 60px;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.1);
+            border-right: 4px solid rgba(79, 172, 254, 0.5);
+        }
+        
+        .feature-section:nth-child(even) {
+            border-right: none;
+            border-left: 4px solid rgba(138, 43, 226, 0.5);
+        }
+        
+        .feature-title {
+            font-size: 32px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .feature-description {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        /* Screenshot Styles */
+        .screenshot-container {
+            margin-top: 30px;
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            background: #ffffff;
+        }
+        
+        .screenshot-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+        
+        .screenshot-caption {
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.05);
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Decorative Elements */
+        .decorative-circle {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.3), transparent);
+            filter: blur(20px);
+            z-index: 1;
+        }
+        
+        .circle-1 {
+            top: 200px;
+            left: 50px;
+        }
+        
+        .circle-2 {
+            top: 800px;
+            right: 100px;
+        }
+        
+        .circle-3 {
+            top: 1400px;
+            left: 80px;
+        }
+        
+        .circle-4 {
+            top: 2000px;
+            right: 120px;
+        }
+        
+        /* Two-column layout for some sections */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .screenshot-half {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Highlight box */
+        .highlight-box {
+            background: rgba(79, 172, 254, 0.1);
+            border: 2px solid rgba(79, 172, 254, 0.5);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .highlight-box-title {
+            font-size: 24px;
+            color: #4FACFE;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .highlight-box-text {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+        }
+        
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(79, 172, 254, 0.5);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(79, 172, 254, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-background"></div>
+    
+    <!-- Floating particles -->
+    <div class="particle" style="left: 10%; top: 0%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 30%; top: 0%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 50%; top: 0%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 70%; top: 0%; animation-delay: 9s;"></div>
+    <div class="particle" style="left: 90%; top: 0%; animation-delay: 12s;"></div>
+    
+    <!-- Decorative circles -->
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+    <div class="decorative-circle circle-3"></div>
+    <div class="decorative-circle circle-4"></div>
+    
+    <div class="infographic-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-icon">
+                <div class="coin-left">$</div>
+                <div class="arrow-between"></div>
+                <div class="coin-right">₿</div>
+            </div>
+            <h1 class="main-title">افزونه قیمت‌یار</h1>
+            <p class="subtitle">نمایش قیمت‌های زنده بازار</p>
+        </div>
+        
+        <!-- Section 1: Item Management with Drag & Drop -->
+        <div class="feature-section">
+            <h2 class="feature-title">مدیریت آسان آیتم‌ها با Drag & Drop</h2>
+            <p class="feature-description">
+                تغییر ترتیب نمایش آیتم‌ها با کشیدن و رها کردن. فعال یا غیرفعال کردن هر آیتم به صورت جداگانه. کپی سریع شورت‌کد هر آیتم با یک کلیک.
+            </p>
+            <div class="screenshot-container">
+                <img src="assets/images/banner/01-items-management.png" alt="مدیریت آیتم‌ها" class="screenshot-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; padding: 100px; text-align: center; color: #999;">
+                    <p>تصویر مدیریت آیتم‌ها</p>
+                    <p style="font-size: 14px; margin-top: 10px;">لطفاً فایل 01-items-management.png را در پوشه assets/images/banner قرار دهید</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 2: Design Style Selection -->
+        <div class="feature-section">
+            <h2 class="feature-title">۴ استایل طراحی حرفه‌ای</h2>
+            <p class="feature-description">
+                انتخاب از بین ۴ استایل زیبا: طراحی مدرن با افکت شیشه‌ای، طراحی کلاسیک، طراحی Nasdaq و طراحی Wall Street. هر استایل برای سلیقه و نیاز خاص شما طراحی شده است.
+            </p>
+            <div class="screenshot-container">
+                <img src="assets/images/banner/02-design-styles.png" alt="انتخاب استایل طراحی" class="screenshot-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; padding: 100px; text-align: center; color: #999;">
+                    <p>تصویر انتخاب استایل طراحی</p>
+                    <p style="font-size: 14px; margin-top: 10px;">لطفاً فایل 02-design-styles.png را در پوشه assets/images/banner قرار دهید</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 3: Shortcode Usage -->
+        <div class="feature-section">
+            <h2 class="feature-title">شورت‌کدهای قدرتمند و انعطاف‌پذیر</h2>
+            <p class="feature-description">
+                استفاده آسان با شورت‌کدهای ساده. شورت‌کد اصلی برای نمایش تمام آیتم‌ها یا شورت‌کد اختصاصی برای هر آیتم. امکان نمایش چند آیتم در کنار هم.
+            </p>
+            <div class="screenshot-container">
+                <img src="assets/images/banner/03-shortcodes.png" alt="استفاده از شورت‌کدها" class="screenshot-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; padding: 100px; text-align: center; color: #999;">
+                    <p>تصویر راهنمای شورت‌کدها</p>
+                    <p style="font-size: 14px; margin-top: 10px;">لطفاً فایل 03-shortcodes.png را در پوشه assets/images/banner قرار دهید</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 4: Live Preview in Admin -->
+        <div class="feature-section">
+            <h2 class="feature-title">پیش‌نمایش زنده در پنل مدیریت</h2>
+            <p class="feature-description">
+                مشاهده پیش‌نمایش زنده نوار قیمت در پنل مدیریت قبل از اعمال تغییرات. این بخش با همان ظاهر و اسکریپت نسخه سایت ساخته می‌شود و اطلاعات را به صورت زنده بارگذاری می‌کند.
+            </p>
+            <div class="screenshot-container">
+                <img src="assets/images/banner/04-admin-preview.png" alt="پیش‌نمایش در پنل مدیریت" class="screenshot-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; padding: 100px; text-align: center; color: #999;">
+                    <p>تصویر پیش‌نمایش در پنل مدیریت</p>
+                    <p style="font-size: 14px; margin-top: 10px;">لطفاً فایل 04-admin-preview.png را در پوشه assets/images/banner قرار دهید</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 5: Footer Ticker Display -->
+        <div class="feature-section">
+            <h2 class="feature-title">نمایش خودکار در فوتر سایت</h2>
+            <p class="feature-description">
+                نمایش خودکار نوار قیمت در فوتر سایت با حرکت خودکار (Carousel) و سرعت قابل تنظیم. بدون نیاز به کدنویسی یا تنظیمات پیچیده. نمایش قیمت‌های زنده با فلش‌های رنگی برای افزایش و کاهش.
+            </p>
+            <div class="screenshot-container">
+                <img src="assets/images/banner/05-footer-ticker.png" alt="نمایش در فوتر" class="screenshot-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; padding: 100px; text-align: center; color: #999;">
+                    <p>تصویر نمایش در فوتر سایت</p>
+                    <p style="font-size: 14px; margin-top: 10px;">لطفاً فایل 05-footer-ticker.png را در پوشه assets/images/banner قرار دهید</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 6: Price Cards in Posts -->
+        <div class="feature-section">
+            <h2 class="feature-title">نمایش قیمت‌ها در نوشته‌ها و صفحات</h2>
+            <p class="feature-description">
+                نمایش قیمت‌ها به صورت کارت‌های زیبا در نوشته‌ها و صفحات. استفاده از شورت‌کدهای اختصاصی برای نمایش هر آیتم به صورت جداگانه یا چند آیتم در کنار هم.
+            </p>
+            <div class="two-column">
+                <div>
+                    <img src="assets/images/banner/06-price-cards.png" alt="کارت‌های قیمت" class="screenshot-half" onerror="this.style.display='none';">
+                </div>
+                <div>
+                    <img src="assets/images/banner/07-blog-post.png" alt="نمایش در نوشته" class="screenshot-half" onerror="this.style.display='none';">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 7: Settings and Behavior -->
+        <div class="feature-section">
+            <h2 class="feature-title">تنظیمات کامل و انعطاف‌پذیر</h2>
+            <p class="feature-description">
+                کنترل کامل بر روی نمایش نوار قیمت. تنظیم عنوان، فعال/غیرفعال کردن نمایش خودکار در فوتر، تنظیم سرعت حرکت و زمان نمایش هر گروه از آیتم‌ها.
+            </p>
+            <div class="highlight-box">
+                <div class="highlight-box-title">✨ ویژگی‌های تنظیمات:</div>
+                <div class="highlight-box-text">
+                    • تغییر عنوان نوار قیمت (حداکثر ۳۰ کاراکتر)<br>
+                    • فعال/غیرفعال کردن نمایش خودکار در فوتر<br>
+                    • فعال/غیرفعال کردن حرکت خودکار نوار<br>
+                    • تنظیم سرعت حرکت از آهسته تا سریع<br>
+                    • تنظیم زمان کش برای عملکرد بهینه
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 8: 70+ Supported Items -->
+        <div class="feature-section">
+            <h2 class="feature-title">پشتیبانی از ۷۰+ آیتم قیمتی</h2>
+            <p class="feature-description">
+                نمایش قیمت طلا و فلزات گرانبها، سکه‌ها، ۳۵+ ارز خارجی و کریپتوکارنسی‌ها. تمام قیمت‌های مهم بازار در یک افزونه!
+            </p>
+            <div class="highlight-box">
+                <div class="highlight-box-title">💎 آیتم‌های پشتیبانی شده:</div>
+                <div class="highlight-box-text">
+                    <strong>🏅 طلا و فلزات گرانبها:</strong> طلای ۱۸ عیار، طلای ۲۴ عیار، انس طلا، مثقال طلا، نقره، پلاتین، پالادیوم و...<br><br>
+                    <strong>🪙 سکه‌ها:</strong> سکه امامی، سکه بهار آزادی، نیم سکه، ربع سکه، گرمی و انواع پلاک‌ها<br><br>
+                    <strong>💵 ارزهای خارجی:</strong> دلار، یورو، پوند، درهم، لیر، فرانک، یوان، ین و ۳۵+ ارز دیگر<br><br>
+                    <strong>₿ کریپتوکارنسی:</strong> بیت‌کوین، اتریوم و...
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 9: Live Price Updates -->
+        <div class="feature-section">
+            <h2 class="feature-title">به‌روزرسانی خودکار و لحظه‌ای</h2>
+            <p class="feature-description">
+                دریافت خودکار قیمت‌ها از API های معتبر و به‌روزرسانی لحظه‌ای بدون نیاز به رفرش صفحه. نمایش تغییرات قیمت با فلش‌های رنگی برای افزایش و کاهش.
+            </p>
+            <div class="screenshot-container">
+                <img src="assets/images/banner/08-full-footer.png" alt="نمایش کامل در فوتر" class="screenshot-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; padding: 100px; text-align: center; color: #999;">
+                    <p>تصویر نمایش کامل در فوتر</p>
+                    <p style="font-size: 14px; margin-top: 10px;">لطفاً فایل 08-full-footer.png را در پوشه assets/images/banner قرار دهید</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Section -->
+        <div class="feature-section" style="text-align: center; padding: 80px 60px; border: none;">
+            <h2 class="feature-title" style="font-size: 48px; margin-bottom: 30px;">با قیمت‌یار، قیمت‌های بازار را زنده نمایش دهید!</h2>
+            <div style="font-size: 32px; color: #4FACFE; font-weight: bold; margin-top: 40px;">
+                🚀 نصب آسان • استفاده ساده • عملکرد سریع • طراحی زیبا
+            </div>
+            <div style="font-size: 24px; color: rgba(255, 255, 255, 0.8); margin-top: 30px; line-height: 1.8;">
+                بیش از ۷۰ آیتم قیمتی • ۴ استایل طراحی • به‌روزرسانی خودکار<br>
+                رابط کاربری فارسی • طراحی ریسپانسیو • عملکرد بهینه
+            </div>
+        </div>
+    </div>
+</body>
+</html>
